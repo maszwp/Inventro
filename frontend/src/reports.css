@@ -1,0 +1,8 @@
+.report-tabs,.report-actions,.report-dates {display:flex;flex-wrap:wrap;gap:8px}
+.report-actions {justify-content:flex-end;margin:12px 0}
+.report-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.report-cards article,.report-table {padding:16px}
+.report-cards strong {display:block;font-size:23px}
+.report-table {margin-top:14px;min-width:0}
+.report-table table {white-space:nowrap}
+.report-page .refresh {font-size:13px;gap:6px}

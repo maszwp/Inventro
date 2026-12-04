@@ -1,0 +1,53 @@
+.supply-toolbar,
+.supply-add,
+.supply-line-quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.supply-create fieldset,
+.supply-create label,
+.supply-create select {
+  min-width: 0;
+}
+
+.supply-create h3 {
+  margin-top: 6px;
+}
+
+.supply-create-line {
+  display: grid;
+  min-width: 0;
+  gap: 10px;
+  padding: 12px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.supply-line-quantity {
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.supply-line-quantity label {
+  width: 9em;
+  max-width: 100%;
+}
+
+.supply-feedback {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.supply-add {
+  justify-self: start;
+}
+
+@media (max-width: 600px) {
+  .supply-orders .sectionhead {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,36 @@
+# Local runtimes, dependencies and caches
+node_modules/
+.pnpm-store/
+.vite/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.tsbuildinfo
+
+# Local application data and configuration
+instance/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+.env
+.env.*
+!.env.example
+*.log
+
+# Local keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and OS temporary files
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,21 @@
+.my-orders .sectionhead {margin-top:16px}
+.order-filter {display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.order-cards {display:grid;gap:10px;list-style:none;padding:0}
+.order-card {display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) auto 18px;gap:16px;align-items:center;padding:16px;overflow-wrap:anywhere}
+.order-card:hover,.order-card:focus-visible {border-color:var(--accent)}
+.order-card svg {color:var(--accent)}
+.my-order-layout {display:grid;grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.my-order-layout section {padding:20px;overflow-wrap:anywhere}
+.order-line,.order-total {display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0}
+.order-line {border-bottom:1px solid var(--border)}
+.my-order-summary h3 {margin-top:12px}
+.my-order-summary .primary {margin-top:16px}
+.my-order-tracking ol {margin:16px 0 0 6px;padding:0 0 0 18px;border-left:1px solid var(--border)}
+.my-order-tracking li {position:relative;padding:0 0 14px}
+.my-order-tracking li:last-child {padding-bottom:0}
+.my-order-tracking li::before {position:absolute;content:'';background:var(--accent);width:9px;height:9px;border-radius:50%;left:-23px;top:6px}
+@media (max-width:680px){
+  .my-order-layout {grid-template-columns:minmax(0,1fr)}
+  .order-card {grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .order-card svg {justify-self:end}
+}

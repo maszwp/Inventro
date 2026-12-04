@@ -1,0 +1,1 @@
+export const translations: Record<string,string> = {'Pending Payment':'Ödeme bekliyor','Payment Failed':'Ödeme başarısız','Confirmed':'Onaylandı','Preparing':'Hazırlanıyor','Ready for Dispatch':'Sevkiyata hazır','Shipped':'Gönderildi','Delivered':'Teslim edildi','Cancelled':'İptal edildi'}

@@ -1,0 +1,5 @@
+{
+  "liveServer.settings.root": "/frontend/dist",
+  "liveServer.settings.mount": [["/frontend/dist", "./frontend/dist"]],
+  "liveServer.settings.port": 5500
+}
