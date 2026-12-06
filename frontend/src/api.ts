@@ -166,11 +166,11 @@ export class ApiError extends Error {
   }
 }
 
-export function createStoreApi(baseUrl = '/api') {
+export function createStoreApi(baseUrl = '/api', transport:typeof fetch = fetch) {
   const base = baseUrl.replace(/\/+$/, '')
 
   async function request<T>(path: string, init?: RequestInit): Promise<T> {
-    const response = await fetch(base + path, init)
+    const response = await transport(base + path, {...init,cache:'no-store'})
     if (!response.ok) {
       const body = await response.json().catch(() => null)
       throw new ApiError(response.status, body?.error || response.statusText)
@@ -353,7 +353,7 @@ export function createStoreApi(baseUrl = '/api') {
     async reportCsv(token:string, kind:ReportKind, from:string, to:string) {
       const params=new URLSearchParams({format:'csv'})
       if(kind!=='stock'){params.set('from',from);params.set('to',to)}
-      const response=await fetch(base+'/admin/reports/'+kind+'?'+params,{headers:{Authorization:'Bearer '+token}})
+      const response=await transport(base+'/admin/reports/'+kind+'?'+params,{headers:{Authorization:'Bearer '+token},cache:'no-store'})
       if(!response.ok)throw new ApiError(response.status,(await response.json().catch(()=>null))?.error || response.statusText)
       return response.blob()
     },

@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState,type FormEvent} from 'react'
+import {customerSessionKey,demoAccounts} from './deployment'
 import {ApiError,type Cart,type PublicProduct,type Session,type createStoreApi} from './api'
 
 export type ShoppingProps={customer:Session|null;updateCustomer:(next:Session|null)=>void}
@@ -6,11 +7,11 @@ type Props=ShoppingProps & {api:ReturnType<typeof createStoreApi>;t:(tr:string,e
 
 export function loadCustomer():Session|null {
   try {
-    const s=JSON.parse(sessionStorage.getItem('inventro-customer')||'null')
+    const s=JSON.parse(sessionStorage.getItem(customerSessionKey)||'null')
     return s?.user.role==='customer'&&Date.parse(s.expires_at)>Date.now()?s:null
   } catch{return null}
 }
-function destination(next:string){return /^shop(?:\/products|\/cart|\/checkout|\/complete|\/profile|\/orders(?:\/\d+)?|\/payment\/\d+|\/\d+)?(?:\?.*)?$/.test(next)?next:'shop'}
+function destination(next:string){return /^shop(?:\/products|\/install|\/cart|\/checkout|\/complete|\/profile|\/orders(?:\/\d+)?|\/payment\/\d+|\/\d+)?(?:\?.*)?$/.test(next)?next:'shop'}
 export function customerLoginLink(next:string){return '#shop/sign-in?'+new URLSearchParams({next:destination(next)})}
 
 export function CustomerAuth({api,t,register,next,updateCustomer}:Props & {register:boolean;next:string}){
@@ -30,8 +31,8 @@ export function CustomerAuth({api,t,register,next,updateCustomer}:Props & {regis
   }
   return <main className="login panel"><h1>{signingUp?t('Hesap oluştur','Create account'):t('Müşteri girişi','Customer sign in')}</h1>
     <form onSubmit={submit}>{signingUp&&<label>{t('Ad soyad','Full name')}<input name="name" autoComplete="name" required maxLength={100}/></label>}
-    <label>{t('E-posta','Email')}<input name="email" type="email" autoComplete="email" maxLength={120} required/></label>
-    <label>{t('Şifre','Password')}<input name="password" type="password" autoComplete={signingUp?'new-password':'current-password'} minLength={signingUp?8:undefined} required/></label>
+    <label>{t('E-posta','Email')}<input key={'email-'+signingUp} name="email" type="email" autoComplete="email" defaultValue={demoAccounts&&!signingUp?'customer@store.test':''} maxLength={120} required/></label>
+    <label>{t('Şifre','Password')}<input key={'password-'+signingUp} name="password" type="password" autoComplete={signingUp?'new-password':'current-password'} defaultValue={demoAccounts&&!signingUp?'Customer123':''} minLength={signingUp?8:undefined} required/></label>
     {signingUp&&<small>{t('En az 8 karakter, bir harf ve bir rakam.','Use at least 8 characters, including a letter and a number.')}</small>}
     {error&&<p role="alert">{error}</p>}
     <button className="primary" disabled={busy}>{signingUp?t('Hesap oluştur','Create account'):t('Giriş yap','Sign in')}</button></form>

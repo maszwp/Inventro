@@ -1,0 +1,14 @@
+**
+!deployment/
+!deployment/requirements-host.txt
+!deployment/accounts.py
+!deployment/server.py
+!backend/
+!backend/app/
+!backend/app/**/*.py
+!backend/app/*.py
+!backend/app/schema.sql
+backend/app/seed.py
+!frontend/
+!frontend/dist/
+!frontend/dist/**

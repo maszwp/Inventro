@@ -3,6 +3,7 @@ import {ArrowRight,Box,ClipboardList,PackageCheck,RefreshCw,Timer} from 'lucide-
 import {ApiError,type createStoreApi,type QueueOrder,type StoreUser} from './api'
 import {translations} from './orderStatus'
 import './staffQueue.css'
+import {connectionMessage} from './deployment'
 
 type Props={
   api:ReturnType<typeof createStoreApi>
@@ -13,7 +14,7 @@ type Props={
 
 function reportError(error:unknown,expire:()=>void,show:(message:string)=>void,t:Props['t']){
   if(error instanceof ApiError && error.status===401){expire();return}
-  show(error instanceof TypeError?t('Yerel API bağlantısını kontrol edin.','Check that the local API is running.'):
+  show(error instanceof TypeError?connectionMessage(t):
     error instanceof Error?error.message:String(error))
 }
 

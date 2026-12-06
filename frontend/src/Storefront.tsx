@@ -7,6 +7,8 @@ import {ApiError,type Catalogue,type Category,type PublicProduct,type createStor
 import './storefront.css'
 import './storeHome.css'
 import {Checkout,Complete} from './Checkout'
+import {DeviceInstall} from './DeviceInstall'
+import {unified,desktop} from './deployment'
 
 type Props=ShoppingProps & {api:ReturnType<typeof createStoreApi>;section:string;lang:string;t:(tr:string,en:string)=>string}
 export function isStore(section:string){return /^shop(?:$|[/?])/.test(section)}
@@ -37,6 +39,7 @@ function Photo({p}:{p:PublicProduct}){
 
 export function Storefront(props:Props){
   const [path,query='']=props.section.split('?')
+  if(unified&&path==='shop/install')return desktop?<StoreHome {...props}/>:<DeviceInstall t={props.t}/>
   const history=/^shop\/orders(?:\/(\d+))?$/.exec(path)
   const legacyPayment=/^shop\/payment\/(\d+)$/.exec(path)
   const target=legacyPayment?'shop/complete?order='+legacyPayment[1]:props.section

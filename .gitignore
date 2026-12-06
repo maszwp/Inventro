@@ -27,6 +27,10 @@ instance/
 *.key
 *.p12
 *.pfx
+*.p8
+*.jks
+*.keystore
+*.dpapi
 
 # Editor and OS temporary files
 .idea/
@@ -34,3 +38,12 @@ instance/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local installers and build outputs
+/release/
+/package-windows/client/payload/
+*.zip
+*.exe
+*.apk
+*.aab
+*.msi

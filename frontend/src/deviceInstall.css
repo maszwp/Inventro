@@ -1,0 +1,17 @@
+.install-page {max-width:760px}
+.install-page h1,.install-page .panel {margin:16px 0}
+.install-page .panel {padding:18px 22px;overflow-wrap:anywhere}
+.install-page .panel p,.install-page .browse-link,.install-page .panel code {display:block;margin-top:8px}
+.install-page .browse-link,.install-page .primary {display:inline-flex;align-items:center;gap:8px}
+.install-page .panel code {user-select:all;color:var(--text)}
+.store-install-link {padding-block:20px;text-align:center;border-top:1px solid var(--border)}
+.store-install-link a {color:var(--accent)}
+.offline-notice {margin:0;padding:8px 14px;text-align:center;background:#ffedc7;color:#614100}
+.device-mode {padding:8px clamp(12px,3vw,36px);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--panel,#202337);color:var(--text);border-bottom:1px solid var(--border)}
+.device-mode>div {display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.device-mode strong {color:var(--accent)}
+.device-mode span,.device-mode p {font-size:.84rem}
+.device-mode button {padding:6px 12px;border:1px solid var(--border);border-radius:8px;color:inherit;cursor:pointer;background:var(--surface,transparent)}
+.device-mode form {flex-basis:100%;padding:6px 0}
+.device-mode input {display:block;margin:6px 0;width:min(100%,440px);padding:7px}
+.device-mode form p {margin:6px 0}

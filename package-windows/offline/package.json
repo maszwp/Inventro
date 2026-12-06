@@ -1,0 +1,7 @@
+{
+  "name": "inventro-offline",
+  "productName": "Inventro",
+  "version": "2.0.0",
+  "private": true,
+  "main": "main.cjs"
+}

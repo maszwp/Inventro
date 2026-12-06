@@ -22,8 +22,8 @@ suppliers and supplier orders, customer order management and reports.
 
 ```bash
 # 1) get the code
-git clone https://github.com/emircanalcan/Mobile-Accessories-Retail.git
-cd Mobile-Accessories-Retail/backend
+git clone https://github.com/maszwp/Inventro.git
+cd Inventro/backend
 
 # 2) create a virtual environment and install the two dependencies
 python -m venv .venv
@@ -50,6 +50,8 @@ To start again with a clean database, stop the server and delete `instance/store
 | Customer | `customer@store.test` | `Customer123` |
 
 New customers can register through `POST /api/auth/register`.
+
+The backend originated in the [Mobile Accessories Retail course project](https://github.com/emircanalcan/Mobile-Accessories-Retail). See the [Inventro project guide](../README.md) for the storefront and the current Windows edition.
 Staff and administrator accounts are created only in the seed data (no public sign-up for them).
 
 ### Settings (environment variables, all optional)

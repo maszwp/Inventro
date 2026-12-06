@@ -16,21 +16,29 @@ import { createRoot } from 'react-dom/client'
 import { FolderTree, Box, House, ChartNoAxesCombined, TriangleAlert, Sun, Moon, LogOut, RefreshCw, Wallet, ShoppingCart, ClipboardList, Truck, ArrowRight, Menu, X, Layers, CircleDollarSign, UserRound } from 'lucide-react'
 import { createStoreApi, ApiError, type Session, type StockAlert, type AdminDashboard } from './api'
 import './style.css'
+import {configureInstallation,OfflineNotice} from './DeviceInstall'
+import {connectionMessage,unified,deviceDemo,desktop,demoAccounts,teamSessionKey,customerSessionKey} from './deployment'
+import {DeviceMode} from './DeviceMode'
+import {deviceTransport} from './deviceTransport'
 
-const api = createStoreApi('http://127.0.0.1:5000/api')
+const api = createStoreApi(unified?'/api':'http://127.0.0.1:5000/api',deviceDemo?deviceTransport:fetch)
+configureInstallation()
 const colors = ['#8473ff','#e9b65f','#5bafdf','#4cc99a','#d186d6','#8999b7','#e98886','#b8a8ff']
 
 type T = (tr:string, en:string)=>string
 function Brand(){return <div className="brand"><Box size={34} strokeWidth={1.7}/>inventro<span>.</span></div>}
 function loadSession(): Session|null {
   try {
-    const s = JSON.parse(sessionStorage.getItem('inventro-session') || 'null')
+    const s = JSON.parse(sessionStorage.getItem(teamSessionKey) || 'null')
     return ['admin','staff'].includes(s?.user?.role) && Date.parse(s.expires_at)>Date.now() ? s : null
   } catch {return null}
 }
 
 function App(){
  const [lang,setLang] = useState('en')
+ return <>{deviceDemo?<DeviceMode lang={lang}/>:unified&&!desktop&&<OfflineNotice lang={lang}/>}<Workspace lang={lang} setLang={setLang}/></>
+}
+function Workspace({lang,setLang}:{lang:string;setLang:(next:string)=>void}){
  const [customer,setCustomer]=useState<Session|null>(loadCustomer)
  const [theme,setTheme] = useState(localStorage.getItem('inventro-theme') || 'dark')
  const [session,setSession] = useState<Session|null>(loadSession)
@@ -50,21 +58,21 @@ function App(){
  const t:T = (tr,en)=>lang==='tr'?tr:en
  useEffect(()=>{document.documentElement.dataset.theme=theme; localStorage.setItem('inventro-theme',theme)},[theme])
  useEffect(()=>{document.documentElement.lang=lang},[lang])
- function clear(){sessionStorage.removeItem('inventro-session'); setSession(null);setLang('en');setMenu(false)}
+ function clear(){sessionStorage.removeItem(teamSessionKey); setSession(null);setLang('en');setMenu(false)}
  async function signIn(e:FormEvent<HTMLFormElement>){
    e.preventDefault(); const f=new FormData(e.currentTarget);setBusy(true);setError('')
    try {
      const next=await api.login(String(f.get('email')),String(f.get('password')))
      if(!['admin','staff'].includes(next.user.role)){await api.logout(next.token);throw Error(t('Yönetici veya personel hesabı gerekli.','Use an administrator or staff account.'))}
-     sessionStorage.setItem('inventro-session',JSON.stringify(next));setSession(next)
-   } catch(e){setError(e instanceof TypeError?t('Yerel API bağlantısını kontrol edin.','Check that the local API is running.'):String((e as Error).message))}
+     sessionStorage.setItem(teamSessionKey,JSON.stringify(next));setSession(next)
+   } catch(e){setError(e instanceof TypeError?connectionMessage(t):String((e as Error).message))}
    finally {setBusy(false)}
  }
  async function logout(){try{await api.logout(session!.token)}finally{clear()}}
  const controls=<div className="controls"><div className="switch">{['en','tr'].map(l=><button key={l} aria-pressed={lang===l} onClick={()=>setLang(l)}>{l.toUpperCase()}</button>)}</div><button className="iconbtn" aria-label={t('Temayı değiştir','Switch theme')} onClick={()=>setTheme(theme==='dark'?'light':'dark')}>{theme==='dark'?<Sun/>:<Moon/>}</button></div>
  function updateCustomer(next:Session|null){
-   if(next)sessionStorage.setItem('inventro-customer',JSON.stringify(next))
-   else sessionStorage.removeItem('inventro-customer')
+   if(next)sessionStorage.setItem(customerSessionKey,JSON.stringify(next))
+   else sessionStorage.removeItem(customerSessionKey)
    setCustomer(next)
  }
  function signOutCustomer(){
@@ -87,8 +95,9 @@ function App(){
      {controls}
    </header>
    <Storefront customer={customer} updateCustomer={updateCustomer} api={api} section={section} lang={lang} t={t}/>
+   {unified&&!desktop&&pageName!=='shop/install'&&<footer className="store-install-link"><a href="#shop/install">{t('Inventro’yu yükle','Install Inventro')}</a></footer>}
  </div>
- if(!session)return <div className="loginwrap"><header><Brand/>{controls}</header><main className="login panel"><div className="loginicon"><Layers/></div><h1>{t('Mağaza ekibi girişi','Store team sign in')}</h1><p>{t('Mağaza yönetim paneline giriş yapın.','Sign in to your store dashboard.')}</p><form onSubmit={signIn}><label>{t('E-posta','Email')}<input type="email" name="email" autoComplete="username" required defaultValue={['queue','staff-overview','staff-profile'].includes(pageName)?'staff@store.test':'admin@store.test'}/></label><label>{t('Şifre','Password')}<input type="password" autoComplete="current-password" name="password" required/></label>{error&&<p role="alert">{error}</p>}<button className="primary" disabled={busy}>{t('Giriş yap','Sign in')} <ArrowRight size={17}/></button></form><a className="browse-link" href="#shop">{t('Mağazaya göz at','Browse store')}</a></main></div>
+ if(!session)return <div className="loginwrap"><header><Brand/>{controls}</header><main className="login panel"><div className="loginicon"><Layers/></div><h1>{t('Mağaza ekibi girişi','Store team sign in')}</h1><p>{t('Mağaza yönetim paneline giriş yapın.','Sign in to your store dashboard.')}</p><form onSubmit={signIn}><label>{t('E-posta','Email')}<input type="email" name="email" autoComplete="username" required defaultValue={unified&&!demoAccounts?'':['queue','staff-overview','staff-profile'].includes(pageName)?'staff@store.test':'admin@store.test'}/></label><label>{t('Şifre','Password')}<input type="password" autoComplete="current-password" name="password" defaultValue={demoAccounts?(['queue','staff-overview','staff-profile'].includes(pageName)?'Staff12345':'Admin12345'):''} required/></label>{error&&<p role="alert">{error}</p>}<button className="primary" disabled={busy}>{t('Giriş yap','Sign in')} <ArrowRight size={17}/></button></form><a className="browse-link" href="#shop">{t('Mağazaya göz at','Browse store')}</a></main></div>
  const staff=session.user.role==='staff'
 
  const inventoryProduct = new URLSearchParams(query).get('product')
@@ -100,7 +109,7 @@ function App(){
  function updateTeamUser(user:Session['user']){
    if(!session)return
    const next={...session,user}
-   sessionStorage.setItem('inventro-session',JSON.stringify(next))
+   sessionStorage.setItem(teamSessionKey,JSON.stringify(next))
    setSession(next)
  }
  let content
